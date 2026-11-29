@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Atlasul Vizual al Punctelor Trigger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* HUB DE ENTREGA: la única URL que recibe el comprador. Sin OTOs, sin contactos, noindex. */
+:root{--bg:#f6f8fa;--paper:#ffffff;--ink:#1d2733;--ink-soft:#566273;--accent:#d0473a;--accent-dark:#173f5f;--line:#d3dfea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:'Inter',-apple-system,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Inter',Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,var(--accent-dark),var(--accent));color:var(--paper);padding:48px 0 64px;text-align:center}
+.hero .kicker{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,6vw,48px);margin-bottom:10px}
+.hero p{font-size:18px;opacity:.93;max-width:640px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+.core{position:relative;margin:-36px auto 36px;background:var(--paper);border:2px solid var(--accent);border-radius:20px;padding:26px;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.core img{width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.18);display:block}
+.core .ph{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,var(--accent),var(--accent-dark))}
+.tag{display:inline-block;background:var(--accent);color:var(--paper);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.core h2{font-size:clamp(22px,4vw,32px);margin-bottom:8px}
+.core p{color:var(--ink-soft);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:12px;background:var(--accent);color:var(--paper);font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 4px 0 var(--accent-dark)}
+.btn:hover{filter:brightness(1.05)}
+.sec{margin:0 0 40px}
+.sec h2{font-size:clamp(22px,4vw,30px);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .n{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:19px}
+.card p{color:var(--ink-soft);font-size:15px;flex:1}
+.card .go{font-weight:800;color:var(--accent-dark)}
+.card .btn{width:100%;min-height:46px;padding:10px 16px;font-size:16px}
+.acciones{display:inline-flex;flex-direction:column;align-items:stretch}
+.card .acciones{display:flex}
+.ver{display:block;margin-top:10px;font-weight:800;color:var(--accent-dark);text-decoration:none;text-align:center}
+.card .ver{margin-top:8px}
+.pasos{counter-reset:p;list-style:none;display:grid;gap:10px}
+.pasos li{counter-increment:p;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;position:relative}
+.pasos li::before{content:counter(p);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--paper);font-weight:800;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;color:var(--ink-soft);font-size:13px;padding:10px 0 40px}
+@media (max-width:640px){.core{grid-template-columns:1fr;text-align:center;padding:20px}.core img,.core .ph{max-width:170px;margin:0 auto}.btn{width:100%}.acciones{display:flex}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Bine ai venit · Atlasul Vizual al Punctelor Trigger</span>
+    <h1>Atlasul Vizual al Punctelor Trigger</h1>
+    <p>Aici găsești tot ce ai cumpărat. Descarcă PDF-urile pe telefon, pe tabletă sau pe calculator și tipărește-le dacă le vrei pe hârtie.</p>
+    <div class="stats"><span>104 fișe</span><span>6 zone ale corpului</span><span>5 bonusuri</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sec" style="margin-top:32px"><h2>Atlasul</h2><div class="grid"><div class="card"><img class="mini" src="img/atlas.webp" alt="Atlasul Vizual al Punctelor Trigger" loading="lazy"><span class="n">Atlasul complet · 117 pagini</span><h3>Atlasul Vizual al Punctelor Trigger</h3><p>Toate cele 104 fișe într-un singur fișier, cu cuprins și index alfabetic român–latin.</p><div class="acciones"><a class="btn" href="../../atlasul-vizual-al-punctelor-trigger/ov2n14pqqa/atlasul-vizual-al-punctelor-trigger.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../atlasul-vizual-al-punctelor-trigger/ov2n14pqqa/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/zona-1.webp" alt="Cap, față și maxilar" loading="lazy"><span class="n">Zona 1 · fișele 1–10</span><h3>Cap, față și maxilar</h3><p>Doar fișele acestei zone, dacă vrei să le deschizi rapid pe telefon.</p><div class="acciones"><a class="btn" href="../../1-cap-fata-maxilar/bgqeb84fs5/1-cap-fata-maxilar.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../1-cap-fata-maxilar/bgqeb84fs5/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/zona-2.webp" alt="Ceafă și gât" loading="lazy"><span class="n">Zona 2 · fișele 11–23</span><h3>Ceafă și gât</h3><p>Doar fișele acestei zone, dacă vrei să le deschizi rapid pe telefon.</p><div class="acciones"><a class="btn" href="../../2-ceafa-gat/3i28dtlir5/2-ceafa-gat.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../2-ceafa-gat/3i28dtlir5/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/zona-3.webp" alt="Umeri, brațe, antebrațe și mâini" loading="lazy"><span class="n">Zona 3 · fișele 24–59</span><h3>Umeri, brațe, antebrațe și mâini</h3><p>Doar fișele acestei zone, dacă vrei să le deschizi rapid pe telefon.</p><div class="acciones"><a class="btn" href="../../3-umeri-brate-maini/n9ykuqxc6b/3-umeri-brate-maini.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../3-umeri-brate-maini/n9ykuqxc6b/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/zona-4.webp" alt="Spate: zona toracică și lombară" loading="lazy"><span class="n">Zona 4 · fișele 60–70</span><h3>Spate: zona toracică și lombară</h3><p>Doar fișele acestei zone, dacă vrei să le deschizi rapid pe telefon.</p><div class="acciones"><a class="btn" href="../../4-spate/eqzl6w2w5m/4-spate.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../4-spate/eqzl6w2w5m/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/zona-5.webp" alt="Bazin, șold și fese" loading="lazy"><span class="n">Zona 5 · fișele 71–82</span><h3>Bazin, șold și fese</h3><p>Doar fișele acestei zone, dacă vrei să le deschizi rapid pe telefon.</p><div class="acciones"><a class="btn" href="../../5-bazin-sold-fese/l17hr10q1w/5-bazin-sold-fese.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../5-bazin-sold-fese/l17hr10q1w/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/zona-6.webp" alt="Coapse, genunchi, gambe, glezne și labele picioarelor" loading="lazy"><span class="n">Zona 6 · fișele 83–104</span><h3>Coapse, genunchi, gambe, glezne și labele picioarelor</h3><p>Doar fișele acestei zone, dacă vrei să le deschizi rapid pe telefon.</p><div class="acciones"><a class="btn" href="../../6-coapse-genunchi-gambe-picioare/uljgzvaur4/6-coapse-genunchi-gambe-picioare.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../6-coapse-genunchi-gambe-picioare/uljgzvaur4/" target="_blank" rel="noopener">Deschide →</a></div></div></div></section>
+  <section class="sec"><h2>Bonusurile tale</h2><div class="grid"><div class="card"><img class="mini" src="img/bonus-1.webp" alt="Rutină de 10 minute pentru gât și umeri" loading="lazy"><span class="n">Bonus 1</span><h3>Rutină de 10 minute pentru gât și umeri</h3><p>O ordine de seară cu opt puncte, cu timpul indicat pentru fiecare punct.</p><div class="acciones"><a class="btn" href="../../rutina-de-10-minute-pentru-gat-si-umeri/c552io9fny/1-bonus-rutina-de-10-minute-gat-umeri.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../rutina-de-10-minute-pentru-gat-si-umeri/c552io9fny/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/bonus-2.webp" alt="Harta durerii: de la punctul dureros la fișa potrivită" loading="lazy"><span class="n">Bonus 2</span><h3>Harta durerii: de la punctul dureros la fișa potrivită</h3><p>Marchează unde te doare și vezi imediat cu ce fișe să începi.</p><div class="acciones"><a class="btn" href="../../harta-durerii/87et4g92io/2-bonus-harta-durerii.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../harta-durerii/87et4g92io/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/bonus-3.webp" alt="Autotratament cu mingea și cu rola" loading="lazy"><span class="n">Bonus 3</span><h3>Autotratament cu mingea și cu rola</h3><p>25 de poziții cu mingea de tenis, mingea de masaj și rola.</p><div class="acciones"><a class="btn" href="../../autotratament-cu-mingea-si-cu-rola/v8fklwoe9v/3-bonus-autotratament-cu-mingea-si-cu-rola.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../autotratament-cu-mingea-si-cu-rola/v8fklwoe9v/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/bonus-4.webp" alt="Jurnalul durerii și fișa de anamneză" loading="lazy"><span class="n">Bonus 4</span><h3>Jurnalul durerii și fișa de anamneză</h3><p>Jurnal pentru cinci săptămâni și o fișă de completat pentru terapeut.</p><div class="acciones"><a class="btn" href="../../jurnalul-durerii-si-fisa-de-anamneza/df64le4glz/4-bonus-jurnalul-durerii-si-fisa-de-anamneza.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../jurnalul-durerii-si-fisa-de-anamneza/df64le4glz/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="img/bonus-5.webp" alt="Ergonomia la birou și poziția de somn" loading="lazy"><span class="n">Bonus 5</span><h3>Ergonomia la birou și poziția de somn</h3><p>Statul pe scaun, telefonul, ridicatul greutăților, somnul și perna: așa îți scutești mușchii de efort.</p><div class="acciones"><a class="btn" href="../../ergonomia-la-birou-si-pozitia-de-somn/zo749nor38/5-bonus-ergonomia-la-birou-si-pozitia-de-somn.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../ergonomia-la-birou-si-pozitia-de-somn/zo749nor38/" target="_blank" rel="noopener">Deschide →</a></div></div></div></section>
+  <section class="sec"><h2>De unde începi?</h2><ol class="pasos"><li>Descarcă atlasul complet (sau doar PDF-ul zonei care te doare).</li><li>Citește pagina 2 din atlas: cum îl folosești și la ce să ai grijă.</li><li>Dacă nu știi de unde să începi, deschide Harta durerii (bonusul 2).</li><li>Seara, fă rutina de 10 minute pentru gât și umeri (bonusul 1).</li></ol></section>
+  <p class="foot">Doar pentru uz personal. Revânzarea și distribuirea sunt interzise.</p>
+</main>
+</body>
+</html>

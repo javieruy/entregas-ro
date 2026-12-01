@@ -4,35 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0C1D40">
+<meta name="theme-color" content="#03102C">
 <title>Manualul Practic al Electricianului · accesul tău</title>
+<!-- hub 9u641vnkzb -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --fondo:#F7FBFD; --hero:#E6F2FE; --texto:#071123; --titulos:#0C1D40; --sec:#545E6F; --borde:#D7DFE8; --cta1:#024DD6; --cta2:#2981FB; --exito:#00A159; --dorado:#F1BA4B; }
-  html, body { margin:0; background:linear-gradient(180deg,var(--hero) 0%,var(--fondo) 55%); background-color:var(--fondo); color:var(--texto); font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100%; }
-  .wrap { max-width:560px; margin:0 auto; padding:56px 20px 64px; text-align:center; }
-  .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:linear-gradient(90deg,var(--cta1),var(--cta2)); padding:6px 14px; border-radius:99px; }
-  h1 { font-family:"Plus Jakarta Sans",system-ui,sans-serif; font-weight:800; color:var(--titulos); font-size:clamp(25px,7vw,32px); line-height:1.18; margin:18px 0 14px; text-wrap:balance; }
-  p { font-size:17px; line-height:1.55; margin:0 0 10px; color:var(--sec); }
-  strong { color:var(--titulos); }
-  .card { background:#fff; border:1px solid var(--borde); border-top:5px solid var(--dorado); border-radius:16px; padding:24px 20px; margin-top:28px; box-shadow:0 6px 20px rgba(12,29,64,.06); }
-  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--exito); margin-right:8px; animation:p 1.6s infinite; }
-  @keyframes p { 50% { opacity:.3; } }
-  @media (prefers-reduced-motion: reduce) { .dot { animation:none; } }
+:root{--fondo:#F7FBFD;--alt:#EDF5FB;--card:#FFFFFF;--chip:#EAF1F8;--texto:#071123;--titlu:#0C1D40;--texto2:#545E6F;--linie:#D7DFE8;--cta1:#024DD6;--cta2:#2981FB;--verde:#00A159;--auriu:#F1BA4B;--inchis1:#03102C;--inchis2:#000418}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.15;color:var(--titlu)}
+.top{background:linear-gradient(180deg,var(--inchis1),var(--inchis2));color:#fff;text-align:center;padding:34px 16px 30px}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--auriu);color:var(--auriu);padding:6px 14px;border-radius:99px}
+.top h1{color:#fff;font-weight:800;font-size:clamp(24px,5.5vw,38px);margin:14px auto 10px;max-width:860px;text-wrap:balance}
+.top h1 span{color:var(--cta2)}
+.top p{max-width:660px;margin:0 auto;color:#C9D6EA;font-size:17px;line-height:1.55}
+.top img{display:block;width:100%;max-width:560px;height:auto;margin:20px auto 0;border-radius:16px;background:#fff}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stats span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 14px;font-weight:600;font-size:15px}
+.stats b{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;color:var(--auriu);margin-right:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 56px}
+.sec{margin-top:40px}
+.sec>h2{font-weight:800;font-size:clamp(24px,5vw,32px);margin:0 0 6px}
+.sec>p.lead{margin:0 0 18px;color:var(--texto2);font-size:16px;line-height:1.5}
+.cum{background:var(--card);border:1px solid var(--linie);border-top:5px solid var(--cta1);border-radius:16px;padding:18px 20px}
+.cum h2{margin:0 0 10px;font-size:24px}
+.cum ol{margin:0;padding-left:22px;line-height:1.55}
+.cum li{margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--linie);border-radius:16px;overflow:hidden;display:flex;flex-direction:row;box-shadow:0 4px 14px rgba(12,29,64,.06)}
+.tapa{width:112px;height:auto;flex:none;align-self:flex-start;margin:14px 0 14px 14px;border-radius:8px;border:1px solid var(--linie)}
+.b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.n{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--cta1)}
+.b h3{margin:0;font-size:19px}
+.b p{margin:0;font-size:15px;line-height:1.5;color:var(--texto2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:linear-gradient(90deg,var(--cta1),var(--cta2));color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:13px 12px;border-radius:12px;min-height:48px;margin-top:auto}
+.btn:hover{filter:brightness(1.08)}
+.ab{font-size:14px;color:var(--texto2);text-align:center;padding:2px}
+.dual{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--linie);border-radius:12px;overflow:hidden;margin:4px 0 14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linie);vertical-align:top;line-height:1.45}
+th{background:var(--chip);color:var(--titlu);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+td:nth-child(1){white-space:nowrap}
+.nota{background:var(--alt);border-left:4px solid var(--verde);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;color:var(--texto)}
+.next{background:linear-gradient(180deg,var(--inchis1),var(--inchis2));color:#fff;border-radius:16px;padding:22px 20px}
+.next h2{margin:0 0 10px;color:var(--auriu);font-size:26px}
+.next ol{margin:0;padding-left:22px;line-height:1.6;font-size:16px}
+.next li{margin-bottom:8px}
+footer{text-align:center;font-size:13px;color:var(--texto2);padding:0 16px 32px;line-height:1.5}
+@media (max-width:420px){.tapa{width:84px;margin:12px 0 12px 12px}.b{padding:12px 12px 14px}.b h3{font-size:18px}th,td{padding:8px}}
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <span class="badge">Comandă confirmată</span>
-    <h1>Manualul Practic al Electricianului · Peste 500 de Proiecte Electrice pentru Locuințe + 4 Bonusuri</h1>
-    <p>Îți mulțumim! Pregătim ultimele detalii ale materialului tău. Chiar această pagină se va actualiza cu toate fișierele tale.</p>
-    <div class="card">
-      <p><span class="dot"></span><strong>Păstrează acest link</strong></p>
-      <p>Ai acces pentru totdeauna.</p>
-      <p>Revino puțin mai târziu și vei găsi aici manualul, cele 4 bonusuri și certificatul tău, gata de descărcat în PDF.</p>
+<header class="top">
+  <span class="badge">Accesul tău · pe viață</span>
+  <h1>Manualul Practic al <span>Electricianului</span></h1>
+  <p>Aici ai tot manualul: cele 6 volume cu peste 500 de proiecte, cele 4 bonusuri, certificatul și actualizările. Le citești online pe telefon, pe tabletă sau pe calculator, le descarci și le folosești și fără internet, și le tipărești pe A4.</p>
+  <div class="stats"><span><b>506</b>proiecte</span><span><b>56</b>de modele</span><span><b>6</b>volume</span><span><b>4</b>bonusuri</span></div>
+  <img src="img/manualul-practic-al-electricianului.webp" width="960" height="640" alt="Manualul Practic al Electricianului · Peste 500 de Proiecte Electrice pentru Locuințe + 4 Bonusuri">
+</header>
+<main class="wrap">
+  <section class="cum">
+    <h2>Cum îl folosești</h2>
+    <ol>
+      <li><strong>Online:</strong> apasă „deschide în browser” sub orice volum și citește direct pe telefon, pe tabletă sau pe calculator.</li>
+      <li><strong>Fără internet:</strong> apasă „Descarcă PDF-ul” și salvează fișierele pe telefon sau pe calculator. Le deschizi oricând, și fără conexiune.</li>
+      <li><strong>Pe hârtie:</strong> toate paginile se tipăresc pe A4. Tipărește doar proiectele de care ai nevoie și pune-le într-un dosar.</li>
+      <li>Păstrează acest link: accesul este pe viață și aici apar și actualizările.</li>
+    </ol>
+  </section>
+
+  <section class="sec" id="manual">
+    <h2>Manualul · 6 volume</h2>
+    <p class="lead">Începe cu Volumul 0: îți dă baza și indexul tuturor proiectelor. Apoi cauți proiectul potrivit pentru lucrarea ta în volumele 1–5.</p>
+    <div class="grid">
+<article class="card"><img class="tapa" src="img/0-introducere-si-manual-de-instalatii.webp" width="360" height="509" alt="Copertă: Volumul 0" loading="lazy"><div class="b"><span class="n">Volumul 0 · 52 pagini</span><h3>Introducere și manual de instalații</h3><p>Baza: introducere în instalațiile electrice rezidențiale, calculul sarcinii, împărțirea circuitelor, tabloul, sugestii de puncte pe încăperi, manualul de instalații, siguranță, checklist și indexul tuturor proiectelor.</p><a class="btn" href="0-introducere-si-manual-de-instalatii.pdf" download>⬇ Descarcă PDF-ul</a><a class="ab" href="0-introducere-si-manual-de-instalatii.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+<article class="card"><img class="tapa" src="img/1-proiecte-complete.webp" width="360" height="509" alt="Copertă: Volumul 1" loading="lazy"><div class="b"><span class="n">Volumul 1 · 180 pagini</span><h3>Proiecte complete</h3><p>44 de proiecte complete, fiecare cu plan, schemă, calcul, listă de materiale și deviz.</p><a class="btn" href="1-proiecte-complete.pdf" download>⬇ Descarcă PDF-ul</a><a class="ab" href="1-proiecte-complete.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+<article class="card"><img class="tapa" src="img/2-proiecte-case-si-apartamente.webp" width="360" height="509" alt="Copertă: Volumul 2" loading="lazy"><div class="b"><span class="n">Volumul 2 · 256 pagini</span><h3>Case și apartamente</h3><p>124 de proiecte: case mici și medii, case cu etaj și apartamente.</p><a class="btn" href="2-proiecte-case-si-apartamente.pdf" download>⬇ Descarcă PDF-ul</a><a class="ab" href="2-proiecte-case-si-apartamente.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+<article class="card"><img class="tapa" src="img/3-proiecte-pe-incaperi-si-circuite.webp" width="360" height="509" alt="Copertă: Volumul 3" loading="lazy"><div class="b"><span class="n">Volumul 3 · 192 pagini</span><h3>Încăperi și circuite</h3><p>182 de proiecte: iluminat interior, prize și întrerupătoare, circuite, bucătărie, baie, living, dormitoare și spălătorie.</p><a class="btn" href="3-proiecte-pe-incaperi-si-circuite.pdf" download>⬇ Descarcă PDF-ul</a><a class="ab" href="3-proiecte-pe-incaperi-si-circuite.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+<article class="card"><img class="tapa" src="img/4-tablouri-protectii-si-exterior.webp" width="360" height="509" alt="Copertă: Volumul 4" loading="lazy"><div class="b"><span class="n">Volumul 4 · 166 pagini</span><h3>Tablouri, protecții și exterior</h3><p>156 de proiecte: tablouri electrice, exterior și garaj, aer condiționat, boiler și împământare, DDR și protecție la supratensiune.</p><a class="btn" href="4-tablouri-protectii-si-exterior.pdf" download>⬇ Descarcă PDF-ul</a><a class="ab" href="4-tablouri-protectii-si-exterior.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+<article class="card"><img class="tapa" src="img/5-modele-devize-liste-si-oferte.webp" width="360" height="509" alt="Copertă: Volumul 5" loading="lazy"><div class="b"><span class="n">Volumul 5 · 96 pagini</span><h3>Modele de deviz, liste și oferte</h3><p>56 de modele: 20 de devize, 20 de liste de materiale pe tip de lucrare și 16 modele de prezentare și ofertă pentru clienți.</p><a class="btn" href="5-modele-devize-liste-si-oferte.pdf" download>⬇ Descarcă PDF-ul</a><a class="ab" href="5-modele-devize-liste-si-oferte.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
     </div>
-  </main>
+  </section>
+
+  <section class="sec" id="bonusuri">
+    <h2>Cele 4 bonusuri</h2>
+    <p class="lead">Ca să calculezi, să ceri prețul corect și să lucrezi în siguranță.</p>
+    <div class="grid">
+<article class="card"><img class="tapa" src="img/bonus-1.webp" width="340" height="480" alt="Bonus 1" loading="lazy"><div class="b"><span class="n">Bonus 1 din 4 · Excel · 6 foi cu formule</span><h3>Foaie de calcul automată pentru devize electrice</h3><p>Calculează materialele, manopera, marja de profit și prețul final mult mai ușor.</p><a class="btn" href="bonus-1-foaie-de-calcul-automata-pentru-devize-electrice.xlsx" download>⬇ Descarcă foaia de calcul (Excel)</a><span class="ab">Se deschide în Microsoft Excel, pe calculator.</span></div></article>
+<article class="card"><img class="tapa" src="img/bonus-2-lista-de-materiale-pentru-instalatii-electrice-rezidentiale.webp" width="360" height="509" alt="Bonus 2" loading="lazy"><div class="b"><span class="n">Bonus 2 din 4 · 22 pagini</span><h3>Lista de materiale pentru instalații electrice rezidențiale</h3><p>Modele gata făcute cu principalele materiale folosite la instalații, renovări și întreținere în locuințe.</p><a class="btn" href="bonus-2-lista-de-materiale-pentru-instalatii-electrice-rezidentiale.pdf" download>⬇ Descarcă PDF-ul</a><a class="ab" href="bonus-2-lista-de-materiale-pentru-instalatii-electrice-rezidentiale.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+<article class="card"><img class="tapa" src="img/bonus-3-ghid-cat-sa-ceri-pentru-lucrarile-electrice.webp" width="360" height="509" alt="Bonus 3" loading="lazy"><div class="b"><span class="n">Bonus 3 din 4 · 17 pagini</span><h3>Ghid: cât să ceri pentru lucrările electrice</h3><p>Învață să-ți organizezi prețurile ca să nu ceri prea puțin și să nu pierzi bani la fiecare lucrare.</p><a class="btn" href="bonus-3-ghid-cat-sa-ceri-pentru-lucrarile-electrice.pdf" download>⬇ Descarcă PDF-ul</a><a class="ab" href="bonus-3-ghid-cat-sa-ceri-pentru-lucrarile-electrice.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+<article class="card"><img class="tapa" src="img/bonus-4-manual-de-siguranta-si-checklist-de-instalare.webp" width="360" height="509" alt="Bonus 4" loading="lazy"><div class="b"><span class="n">Bonus 4 din 4 · 24 pagini</span><h3>Manual de siguranță și checklist de instalare</h3><p>Un ghid practic ca să verifici punctele importante înainte, în timpul și după executarea lucrării.</p><a class="btn" href="bonus-4-manual-de-siguranta-si-checklist-de-instalare.pdf" download>⬇ Descarcă PDF-ul</a><a class="ab" href="bonus-4-manual-de-siguranta-si-checklist-de-instalare.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+    </div>
+  </section>
+
+  <section class="sec dual">
+    <div id="certificat">
+      <h2>Certificatul tău</h2>
+      <article class="card"><img class="tapa" src="img/certificat.webp" width="360" height="255" alt="Certificat" loading="lazy">
+        <div class="b"><span class="n">Certificat · 1 pagină</span><h3>Certificat de parcurgere</h3>
+        <p>Completezi numele și data direct în PDF sau îl tipărești și îl completezi de mână.</p>
+        <a class="btn" href="certificat.pdf" download>⬇ Descarcă certificatul</a>
+        <a class="ab" href="certificat.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+    </div>
+    <div id="actualizari">
+      <h2>Actualizări imprimabile</h2>
+      <article class="card"><img class="tapa" src="img/actualizari-imprimabile.webp" width="360" height="509" alt="Actualizări imprimabile" loading="lazy">
+        <div class="b"><span class="n">Versiunea v1.0 · 1 decembrie 2026 · 8 pagini</span><h3>Actualizări imprimabile</h3>
+        <p>Jurnalul versiunilor și fișele rapide de tipărit (secțiuni, protecții și altele).</p>
+        <a class="btn" href="actualizari-imprimabile.pdf" download>⬇ Descarcă PDF-ul</a>
+        <a class="ab" href="actualizari-imprimabile.pdf" target="_blank" rel="noopener">deschide în browser →</a></div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="versiuni">
+    <h2>Jurnalul versiunilor</h2>
+    <table>
+      <thead><tr><th>Versiune</th><th>Data</th><th>Ce conține</th></tr></thead>
+      <tbody><tr><td><b>v1.0</b></td><td>1 decembrie 2026</td><td>Ediția inițială: 6 volume (volumul 0 · introducere și manual de instalații; volumele 1–5 · 506 proiecte și 56 de modele), 4 bonusuri, certificatul și fișele rapide.</td></tr></tbody>
+    </table>
+    <p class="nota">Când corectăm o pagină sau adăugăm proiecte noi, versiunea nouă apare în acest tabel, la același link. Tipărești doar paginile din coloana „Ce conține” și le pui în dosar în locul celor vechi: nu trebuie să retipărești tot manualul.</p>
+  </section>
+
+  <section class="sec next">
+    <h2>Pasul următor</h2>
+    <ol>
+      <li>Descarcă <strong>Volumul 0</strong> și citește capitolele 1–4: calculul sarcinii și împărțirea circuitelor.</li>
+      <li>La următoarea lucrare, caută proiectul cel mai apropiat în indexul de la sfârșitul Volumului 0 și adaptează-l cu pașii din capitolul 12.</li>
+      <li>Fă devizul cu <strong>Bonusul 1</strong> și stabilește prețul cu <strong>Bonusul 3</strong>.</li>
+      <li>Înainte de predare, treci prin checklistul din <strong>Bonusul 4</strong>.</li>
+    </ol>
+  </section>
+</main>
+<footer>Manualul Practic al Electricianului · Proiectele sunt modele orientative după Normativul I7: se adaptează pe teren și se semnează de un electrician autorizat ANRE.<br>Pentru uz personal și profesional propriu. Revânzarea sau redistribuirea fișierelor este interzisă.</footer>
 </body>
 </html>

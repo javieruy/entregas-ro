@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calculatorul I7 de Buzunar</title>
+<meta name="theme-color" content="#0C1D40">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--navy:#0C1D40;--blue:#024DD6;--gold:#F1BA4B;--gray:#545E6F;--line:#D7DFE8;--bg2:#F3F6FA;--green:#00A159;--red:#C10007}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1E2633;background:#fff;font-size:16px;line-height:1.45}
+header{background:var(--navy);color:#fff;padding:14px 16px 12px}
+header h1{margin:0;font-size:20px;line-height:1.2}
+header p{margin:4px 0 0;font-size:13px;color:#C9D6EA}
+nav{display:flex;background:var(--navy);padding:0 8px;gap:4px;position:sticky;top:0;z-index:5}
+nav button{flex:1;border:0;background:transparent;color:#C9D6EA;font:600 14px inherit;padding:10px 4px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:#fff;border-bottom-color:var(--gold)}
+main{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+h2{font-size:18px;color:var(--navy);margin:18px 0 8px}
+h3{font-size:16px;color:var(--navy);margin:0}
+label{display:block;font-size:13px;font-weight:600;color:var(--gray);margin:10px 0 4px}
+select,input[type=number],input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#1E2633}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:440px){.row.s{grid-template-columns:1fr}}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:#1E2633;font-weight:500;margin:10px 0}
+.chk input{width:22px;height:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.card.cam{border-left:4px solid var(--blue)}
+.cam-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{border:0;background:var(--bg2);color:var(--red);font:700 14px inherit;border-radius:8px;padding:8px 10px;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:14px;font:700 16px inherit;cursor:pointer;margin:10px 0}
+.btn.p{background:var(--blue);color:#fff}
+.btn.s{background:var(--bg2);color:var(--navy);border:1px solid var(--line)}
+.ded{display:grid;grid-template-columns:1fr 92px;gap:6px 8px;align-items:center;margin-top:6px}
+.ded .chk{margin:0;font-size:14px}
+.ded input[type=number]{padding:6px 8px;font-size:15px}
+.hint{font-size:12.5px;color:var(--gray);margin:4px 0 0}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi div{background:var(--bg2);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:19px;color:var(--navy)}
+.kpi span{font-size:12.5px;color:var(--gray)}
+.circ{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.circ .t{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--navy)}
+.circ .nr{background:var(--blue);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;margin-right:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:3px 7px;font-size:13px}
+.tags span.ok{border-color:#9FDCC0;background:#E8F7F0}
+.tags span.up{border-color:#F3D08A;background:#FFF7E5}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--gray);font-size:12.5px}
+td.r,th.r{text-align:right;white-space:nowrap}
+.warn{background:#FFF7E5;border:1px solid #F3D08A;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:12px 0}
+.art{color:var(--blue);font-weight:600;white-space:nowrap}
+.formula{background:var(--bg2);border-radius:8px;padding:8px 10px;font-size:14px;margin:6px 0}
+.hide{display:none}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media print{nav,header p,.noprint,#tab-intrare,#tab-rapid,#tab-salvate,#tab-case{display:none!important}#tab-rezultat{display:block!important}body{font-size:12px}main{max-width:none;padding:0}.circ,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Calculatorul I7 de Buzunar</h1><p>Proiectul casei clientului, calculat după Normativul I7-2011 (mod. 2023)</p></header>
+<nav class="noprint">
+  <button data-tab="intrare" class="on">Proiect</button>
+  <button data-tab="rezultat">Rezultat</button>
+  <button data-tab="rapid">Circuit rapid</button>
+  <button data-tab="salvate">Salvate</button>
+</nav>
+<main>
+<!-- ============ PROIECT ============ -->
+<section id="tab-intrare">
+  <label for="numeP">Numele proiectului</label>
+  <input type="text" id="numeP" placeholder="ex. Ap. 2 camere, str. Florilor 12">
+  <div class="row s">
+    <div><label for="tipL">Tipul locuinței</label>
+      <select id="tipL">
+        <option value="garsoniera">Garsonieră</option>
+        <option value="ap23" selected>Apartament 2–3 camere</option>
+        <option value="ap45">Apartament 4–5 camere</option>
+        <option value="vila5">Casă până la 5 camere</option>
+        <option value="vila6">Casă cu 6 camere sau mai mult</option>
+      </select></div>
+    <div><label for="var">Varianta de dotare <span class="art">tab. 3.3</span></label>
+      <select id="var">
+        <option value="auto" selected>Automat (după aparate)</option>
+        <option value="1">1 · fără apă caldă / gătit electric</option>
+        <option value="2">2 · apă caldă electrică</option>
+        <option value="3">3 · apă caldă și gătit electric</option>
+        <option value="4">4 · și încălzire electrică</option>
+      </select></div>
+  </div>
+  <div class="row s">
+    <div><label for="col">Coloana contor → tablou (m)</label><input type="number" id="col" value="12" min="0" step="1" inputmode="decimal"></div>
+    <div><label for="ddr">Protecția diferențială</label>
+      <select id="ddr">
+        <option value="2grupe" selected>Două grupe DDR 30 mA</option>
+        <option value="general">Un DDR general 30 mA</option>
+        <option value="rcbo">RCBO pe fiecare circuit</option>
+        <option value="3grupe">Trei grupe DDR 30 mA</option>
+      </select></div>
+  </div>
+  <label for="scol">Secțiunea coloanei</label>
+  <select id="scol"><option value="0" selected>Automat (după curent)</option><option value="6">Cel puțin 6 mm²</option><option value="10">Cel puțin 10 mm²</option><option value="16">Cel puțin 16 mm²</option></select>
+  <label class="chk"><input type="checkbox" id="spd"> Descărcător la supratensiuni (SPD) tip 2</label>
+  <label class="chk"><input type="checkbox" id="oCamera"> Lucrare pe o singură încăpere, legată la tabloul existent</label>
+
+  <h2>Încăperile</h2>
+  <p class="hint">Distanța = metrii de cablu pe orizontală de la tablou până la cel mai îndepărtat punct din încăpere (pe trasee drepte, de-a lungul pereților).</p>
+  <div id="camere"></div>
+  <button class="btn s" id="addCam">+ Adaugă o încăpere</button>
+  <button class="btn s" id="exemplu">Încarcă un exemplu (apartament 2 camere)</button>
+  <button class="btn p" id="calc">Calculează proiectul</button>
+  <p id="eroare" class="warn hide"></p>
+</section>
+
+<!-- ============ REZULTAT ============ -->
+<section id="tab-rezultat" class="hide"><p class="hint">Completează încăperile și apasă «Calculează proiectul».</p></section>
+
+<!-- ============ CIRCUIT RAPID ============ -->
+<section id="tab-rapid" class="hide">
+  <h2>Un singur circuit dedicat</h2>
+  <p class="hint">Pentru un aparat pe circuitul lui (boiler, plită, aer condiționat…): siguranța, secțiunea și căderea de tensiune.</p>
+  <label for="rNume">Aparatul</label><input type="text" id="rNume" value="Boiler electric 80 l">
+  <div class="row3">
+    <div><label for="rP">Putere (W)</label><input type="number" id="rP" value="2000" inputmode="decimal"></div>
+    <div><label for="rCos">cos φ</label><input type="number" id="rCos" value="1" step="0.01" min="0.5" max="1" inputmode="decimal"></div>
+    <div><label for="rL">Distanța (m)</label><input type="number" id="rL" value="12" inputmode="decimal"></div>
+  </div>
+  <label for="rCol">Căderea de tensiune pe coloană (%)</label><input type="number" id="rCol" value="1.5" step="0.1" inputmode="decimal">
+  <button class="btn p" id="rCalc">Calculează circuitul</button>
+  <div id="rOut"></div>
+</section>
+
+<!-- ============ CASELE DIN MANUAL (regalo secreto: se abre con #casele-din-manual) ============ -->
+<section id="tab-case" class="hide"><h2>Cele 10 case din manual</h2>
+<p class="hint">Proiectele din manual, gata încărcate. Deschide una, schimbă ce e diferit la clientul tău și recalculează.</p><div id="caseLista"></div></section>
+
+<!-- ============ SALVATE ============ -->
+<section id="tab-salvate" class="hide"><h2>Proiectele salvate pe acest telefon</h2><div id="lista"></div></section>
+<p class="hint noprint" style="text-align:center;margin-top:28px"><a href="ghid-calculatorul-i7.pdf" style="color:var(--blue);font-weight:600">Ghidul calculatorului (PDF)</a></p>
+</main>
+
+<script>
+/* Motorul de calcul al Manualului Practic al Electricianului (Normativul I7-2011, mod. 2023), versiunea JavaScript.
+   Aceleași reguli și ipoteze ca motorul cu care au fost calculate cele 506 proiecte din manual.
+   Proiectele sunt modele orientative: proiectul de execuție și recepția le semnează un electrician autorizat ANRE. */
+(function (g) {
+  'use strict';
+  var U = 230, U3 = 400, RHO = 0.0225, P_PRIZA = 200, P_LAMPA = 100, COS_G = 0.92;
+  var PRAG_TRI = 50, COL_MIN = 4, MOD_MCB = 2, POLI_GEN_TRI = 4, MOD_REZ = 2;
+  var MAX_LUM = 12, MAX_PRIZE = 10, MAX_PRIZE_BUC = 10, PRIZE_IN = 16, PRIZE_S = 2.5, DED_MIN_IN = 16;
+  var IZ = { 1.5: 17.5, 2.5: 24, 4: 32, 6: 41, 10: 57, 16: 76 };
+  var SECT = [1.5, 2.5, 4, 6, 10, 16];
+  var TREPTE = [10, 16, 20, 25, 32, 40, 50, 63];
+  var TABLOURI = [12, 18, 24, 36, 48, 72, 96];
+  // tabelul 3.3 I7: (varianta, tip) -> [Pi convențional kW, ku]
+  var TAB33 = {
+    '1|garsoniera': [8, .65], '1|ap23': [12, .5], '1|ap45_mic': [20, .3], '1|ap45_mare': [20, .5], '1|vila5': [20, .6], '1|vila6': [25, .6],
+    '2|garsoniera': [10, .65], '2|ap23': [15, .43], '2|ap45': [23, .39], '2|vila5': [23, .6], '2|vila6': [28, .6],
+    '3|garsoniera': [13, .65], '3|ap23': [18, .55], '3|ap45': [26, .5], '3|vila5': [26, .65], '3|vila6': [30, .65],
+    '4|garsoniera': [18, .55], '4|ap23': [23, .6], '4|ap45': [32, .6], '4|vila5': [32, .65], '4|vila6': [35, .65]
+  };
+  var VARIANTE = {
+    1: 'iluminat, frigider, audio-video, activități gospodărești; apa caldă, încălzirea și gătitul fără energie electrică',
+    2: 'ca la 1, plus apa caldă asigurată electric (încălzirea și gătitul fără energie electrică)',
+    3: 'ca la 1, plus apa caldă și gătitul asigurate electric (încălzirea fără energie electrică)',
+    4: 'apa caldă, încălzirea și gătitul asigurate cu energie electrică'
+  };
+  // lungimea pe verticală după tipul punctului (m), ca în manual
+  var VERT = { L: 0.6, A: 0.9, S: 1.5, SC: 1.5, P: 2.3, PB: 1.4, PS: 0.5, D: 2.3 };
+
+  function alegeProtectie(ic, minS, minIn) {
+    for (var i = 0; i < TREPTE.length; i++) {
+      var In = TREPTE[i];
+      if (In < ic || In < minIn) continue;
+      for (var j = 0; j < SECT.length; j++) {
+        var s = SECT[j];
+        if (s >= minS && IZ[s] >= In) return [In, s];
+      }
+    }
+    throw new Error('Curent prea mare pentru un circuit monofazat: ' + ic.toFixed(1) + ' A');
+  }
+  function urmS(s) { for (var j = 0; j < SECT.length; j++) if (SECT[j] > s) return SECT[j]; return s; }
+  // lungimea traseului de la tablou la un punct (m): orizontal + vertical + 15 % + capete
+  function traseu(orizontal, tip) { return (orizontal + VERT[tip]) * 1.15 + 1.2; }
+
+  /* intrare: { tip, varianta, coloana_m, ddr_mod, spd, [trifazat], n_incaperi,
+                puncte: [{ tip, inc, zona, nivel, numeInc, nume, p, cosfi, lung }] } */
+  function proiect(L) {
+    var pts = L.puncte, circ = [];
+    function C(tip, descriere, puncte) { return { nr: 0, tip: tip, descriere: descriere, puncte: puncte, p_inst: 0, ic: 0, In: 0, s: 0, lung: 0, du: 0, du_tot: 0, limita: 0, ddr: '', cablu_m: 0, faza: 'L' }; }
+    var grup = { zi: [], noapte: [], etaj: [] };
+    pts.forEach(function (p) {
+      if (p.tip !== 'L' && p.tip !== 'A') return;
+      var k = p.nivel === 1 ? 'etaj' : (p.zona === 'noapte' ? 'noapte' : 'zi');
+      grup[k].push(p);
+    });
+    var numeG = { zi: 'Iluminat zona de zi', noapte: 'Iluminat zona de noapte', etaj: 'Iluminat etaj' };
+    ['zi', 'noapte', 'etaj'].forEach(function (z) {
+      var gr = grup[z];
+      for (var i = 0; i < gr.length; i += MAX_LUM)
+        circ.push(C('iluminat', numeG[z] + (gr.length > MAX_LUM ? ' (' + (Math.floor(i / MAX_LUM) + 1) + ')' : ''), gr.slice(i, i + MAX_LUM)));
+    });
+    if (circ.filter(function (c) { return c.tip === 'iluminat'; }).length === 1)
+      circ[circ.length - 1].descriere = L.n_incaperi > 3 ? 'Iluminat (toată locuința)' : 'Iluminat';
+    function addPrize(lista, desc, mx) {
+      mx = mx || MAX_PRIZE;
+      for (var i = 0; i < lista.length; i += mx)
+        circ.push(C('prize', desc + (lista.length > mx ? ' (' + (Math.floor(i / mx) + 1) + ')' : ''), lista.slice(i, i + mx)));
+    }
+    var pr = pts.filter(function (p) { return p.tip === 'P' || p.tip === 'PB' || p.tip === 'PS'; });
+    var buc = pr.filter(function (p) { return p.numeInc.toLowerCase().indexOf('bucătări') === 0; });
+    var um = pr.filter(function (p) { return buc.indexOf(p) < 0 && p.zona === 'umed'; });
+    var ext = pr.filter(function (p) { return buc.indexOf(p) < 0 && p.zona === 'ext'; });
+    var rest = pr.filter(function (p) { return buc.indexOf(p) < 0 && um.indexOf(p) < 0 && ext.indexOf(p) < 0; });
+    var etaj = rest.filter(function (p) { return p.nivel === 1; });
+    var noapte = rest.filter(function (p) { return etaj.indexOf(p) < 0 && p.zona === 'noapte'; });
+    var zi = rest.filter(function (p) { return noapte.indexOf(p) < 0 && etaj.indexOf(p) < 0; });
+    if (zi.length) addPrize(zi, (noapte.length || etaj.length || buc.length) ? 'Prize zona de zi' : 'Prize');
+    if (noapte.length) addPrize(noapte, 'Prize zona de noapte');
+    if (etaj.length) addPrize(etaj, 'Prize etaj');
+    if (buc.length) addPrize(buc, 'Prize bucătărie', MAX_PRIZE_BUC);
+    if (um.length || ext.length) addPrize(um.concat(ext), 'Prize ' + [].concat(um.length ? ['baie/spălătorie'] : [], ext.length ? ['exterior'] : []).join(' și '));
+    pts.forEach(function (p) { if (p.tip === 'D') circ.push(C('dedicat', p.nume, [p])); });
+
+    var piTot = 0;
+    circ.forEach(function (c) {
+      c.p_inst = c.tip === 'iluminat' ? P_LAMPA * c.puncte.length : (c.tip === 'prize' ? P_PRIZA * c.puncte.length : c.puncte[0].p);
+      piTot += c.p_inst;
+    });
+    var t33 = TAB33[L.varianta + '|' + L.tip];
+    if (!t33) throw new Error('Combinație fără valori în tabelul 3.3: varianta ' + L.varianta + ', ' + L.tip);
+    var ku = t33[1], ks = 1, pa = piTot * ku * ks;
+    var icMono = pa / (U * COS_G);
+    var trifazat = ('trifazat' in L && L.trifazat !== null && L.trifazat !== undefined) ? !!L.trifazat : icMono > PRAG_TRI;
+    var icG, Ing, sCol, duCol, r;
+    if (trifazat) {
+      icG = pa / (Math.sqrt(3) * U3 * COS_G);
+      r = alegeProtectie(Math.max(icG, 16), COL_MIN, 25); Ing = r[0]; sCol = Math.max(r[1], L.s_col_min || 0);
+      duCol = Math.sqrt(3) * L.coloana_m * icG * RHO / (sCol * U3) * 100;
+    } else {
+      icG = icMono;
+      r = alegeProtectie(icG, COL_MIN, 16); Ing = r[0]; sCol = Math.max(r[1], L.s_col_min || 0);   // s_col_min: coloana mărită de electrician
+      duCol = 2 * L.coloana_m * icG * RHO / (sCol * U) * 100;
+    }
+    circ.forEach(function (c, i) {
+      c.nr = i + 1;
+      var cf = c.tip === 'dedicat' ? (c.puncte[0].cosfi || 1) : 1;
+      c.ic = c.p_inst / (U * cf);
+      if (c.tip === 'iluminat') { c.In = 10; c.s = 1.5; }
+      else if (c.tip === 'prize') { c.In = PRIZE_IN; c.s = PRIZE_S; }
+      else { var a = alegeProtectie(c.ic, 2.5, DED_MIN_IN); c.In = a[0]; c.s = a[1]; }
+      if (!(c.ic <= c.In && c.In <= IZ[c.s])) throw new Error('Circuitul ' + c.nr + ' nu respectă Ic ≤ In ≤ Iz');
+      c.lung = Math.max.apply(null, c.puncte.map(function (p) { return p.lung; }));
+      var du = function (s) { return 2 * c.lung * c.ic * RHO / (s * U) * 100; };
+      c.du = du(c.s);
+      c.limita = c.tip === 'iluminat' ? 3.0 : 5.0;
+      while (c.du + duCol > c.limita && c.s < 16) { c.s = urmS(c.s); c.du = du(c.s); }
+      c.du_tot = c.du + duCol;
+      c.cablu_m = c.puncte.reduce(function (t, p) { return t + p.lung; }, 0) * (c.puncte.length > 1 ? 0.55 : 1);
+    });
+    var sarc;
+    if (trifazat) {   // repartizare echilibrată pe faze (I7 3.1.5.8)
+      sarc = { L1: 0, L2: 0, L3: 0 };
+      circ.slice().sort(function (a, b) { return b.p_inst - a.p_inst; }).forEach(function (c) {
+        var f = ['L1', 'L2', 'L3'].reduce(function (m, k) { return sarc[k] < sarc[m] ? k : m; }, 'L1');
+        c.faza = f; sarc[f] += c.p_inst;
+      });
+    } else sarc = { L: piTot };
+    var mod = L.ddr_mod || '2grupe', nDdr;
+    if (mod === 'general') { circ.forEach(function (c) { c.ddr = 'DDR'; }); nDdr = 1; }
+    else if (mod === 'rcbo') { circ.forEach(function (c) { c.ddr = 'RCBO'; }); nDdr = 0; }
+    else if (mod === '3grupe') {
+      circ.forEach(function (c) { c.ddr = c.tip === 'iluminat' ? 'DDR 1' : (c.tip === 'prize' ? 'DDR 2' : 'DDR 3'); });
+      nDdr = distinct(circ.map(function (c) { return c.ddr; })).length;
+    } else {
+      circ.forEach(function (c) {
+        var g1 = c.tip === 'iluminat' || (c.tip === 'prize' && (c.descriere.indexOf('noapte') >= 0 || c.descriere.indexOf('etaj') >= 0));
+        c.ddr = g1 ? 'DDR 1' : 'DDR 2';
+      });
+      nDdr = distinct(circ.map(function (c) { return c.ddr; })).length;
+      if (nDdr === 1) circ.forEach(function (c) { c.ddr = 'DDR'; });
+    }
+    return { puncte: pts, circuite: circ, pi: piTot, pi_conv: t33[0], ku: ku, ks: ks, pa: pa, cos: COS_G, ic: icG,
+             In_g: Ing, s_col: sCol, du_col: duCol, ddr_in: Ing <= 40 ? 40 : 63, loc: L, trifazat: trifazat, faze: sarc,
+             n_ddr: nDdr, mod_ddr: mod, spd: !!L.spd };
+  }
+  function distinct(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function cnt(arr) { var m = {}; arr.forEach(function (k) { m[k] = (m[k] || 0) + 1; }); return m; }
+  function chei(m) { return Object.keys(m).map(Number).sort(function (a, b) { return a - b; }); }
+  function sv(s) { return String(s).replace('.', ','); }
+
+  /* Lista de materiale cu cantități (estimare). Întoarce { materiale: [[descriere, um, cantitate]], module, tablou } */
+  function materiale(r) {
+    var m = {}, tub = 0;
+    r.circuite.forEach(function (c) { m[c.s] = (m[c.s] || 0) + c.cablu_m; tub += c.cablu_m; });
+    var n = cnt(r.puncte.map(function (p) { return p.tip; }));
+    function N(k) { return n[k] || 0; }
+    var tri = r.trifazat, P = tri ? 4 : 2, camera = (r.loc.coloana_m || 0) === 0, mat = [];
+    chei(m).forEach(function (s) { mat.push(['CYY-F 3×' + sv(s) + ' mm² (Cu)', 'm', Math.max(5, Math.ceil(m[s] / 5) * 5)]); });
+    mat.push(['Tub flexibil (copex) PVC Ø20 mm', 'm', Math.max(10, Math.ceil(tub * 0.9 / 10) * 10)]);
+    if ((r.loc.coloana_m || 0) > 0)
+      mat.push(['Coloană CYY-F ' + (tri ? 5 : 3) + '×' + sv(r.s_col) + ' mm² (contor → tablou)', 'm', Math.ceil(r.loc.coloana_m * 1.1 + 1)]);
+    var dozeAp = N('P') + N('PB') + N('PS') + N('D') + N('S') + N('SC');
+    if (dozeAp) mat.push(['Doză aparat Ø60 mm, încastrată', 'buc', dozeAp]);
+    mat.push(['Doză de derivație încastrată', 'buc', r.loc.n_incaperi + 2]);
+    var np = N('P') + N('PB') + N('PS') + N('D');
+    if (np) mat.push(['Priză Schuko simplă cu contact de protecție 16 A', 'buc', np]);
+    if (N('S')) mat.push(['Întrerupător simplu 10 A', 'buc', N('S')]);
+    if (N('SC')) mat.push(['Comutator cap scară 10 A', 'buc', N('SC')]);
+    if (N('L') + N('A')) mat.push(['Doză / dulie pentru corp de iluminat (corpul îl alege beneficiarul)', 'buc', N('L') + N('A')]);
+    var rcbo = cnt(r.circuite.filter(function (c) { return c.ddr === 'RCBO'; }).map(function (c) { return c.In; }));
+    var mcb = cnt(r.circuite.filter(function (c) { return c.ddr !== 'RCBO'; }).map(function (c) { return c.In; }));
+    var nR = 0, nM = 0;
+    chei(rcbo).forEach(function (In) { mat.push(['Siguranță diferențială RCBO 1P+N ' + In + ' A, 30 mA', 'buc', rcbo[In]]); nR += rcbo[In]; });
+    var km = chei(mcb);
+    if (km.length) {
+      km.forEach(function (In) { mat.push(['Siguranță automată 1P+N ' + In + ' A, 6 kA' + (camera ? ' (în tabloul existent, grupa DDR 30 mA)' : ''), 'buc', mcb[In]]); nM += mcb[In]; });
+      if (!camera && r.n_ddr) mat.push(['Întrerupător diferențial (DDR) ' + (tri ? '4P' : '2P') + ' ' + r.ddr_in + ' A, 30 mA', 'buc', r.n_ddr]);
+    }
+    var perCirc = 2 * nR + MOD_MCB * nM;
+    if (camera) {
+      mat.push(['Doze, cleme de conexiune, bandă, dibluri, ipsos (estimare forfetară)', 'set', 1]);
+      return { materiale: mat, module: perCirc, tablou: 0 };
+    }
+    mat.push(['Întrerupător general ' + (tri ? '4P' : '2P') + ' ' + r.In_g + ' A', 'buc', 1]);
+    if (r.spd) mat.push(['Descărcător la supratensiuni (SPD) tip 2, ' + (tri ? '3P+N' : '1P+N'), 'buc', 1]);
+    var mod = perCirc + P * r.n_ddr + (tri ? POLI_GEN_TRI : 2) + (r.spd ? P : 0);
+    var tab = TABLOURI.filter(function (t) { return mod + MOD_REZ <= t; })[0];
+    mat.push(['Tablou de distribuție încastrat, ' + tab + ' module, cu bare N și PE', 'buc', 1]);
+    mat.push(['Conductor MYF 6 mm² verde/galben (legătura la bara PE / echipotențializare)', 'm', 10]);
+    mat.push(['Doze, cleme de conexiune, bandă, dibluri, ipsos (estimare forfetară)', 'set', 1]);
+    return { materiale: mat, module: mod, tablou: tab };
+  }
+
+  /* Calcul rapid: un circuit dedicat pentru un receptor (putere W, cos φ, distanța tablou → aparat m) */
+  function circuit(P, cosfi, L, duCol) {
+    duCol = duCol === undefined ? 1.5 : duCol;
+    var ic = P / (U * cosfi), a = alegeProtectie(ic, 2.5, DED_MIN_IN), s0 = a[1], s = s0;
+    var du = function (S) { return 2 * L * ic * RHO / (S * U) * 100; };
+    while (du(s) > 5.0 - duCol && s < 16) s = urmS(s);
+    return { ic: ic, In: a[0], s0: s0, du0: du(s0), s: s, du_tot: du(s) + duCol, cablu: Math.ceil((L * 1.15 + 1.2) / 5) * 5 };
+  }
+
+  var API = { proiect: proiect, materiale: materiale, circuit: circuit, traseu: traseu, alegeProtectie: alegeProtectie,
+              TAB33: TAB33, VARIANTE: VARIANTE, IZ: IZ, ipoteze: { P_LAMPA: P_LAMPA, P_PRIZA: P_PRIZA, COS_G: COS_G, RHO: RHO } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else g.MotorI7 = API;
+})(this);
+
+</script>
+<script>
+/* Cele 10 case din manual, gata încărcate (regalo secreto, ver la guía). */
+window.CASE_MANUAL = [{"cod": "C1-001", "nume": "Apartament 3 camere în bloc, încălzire și apă caldă pe gaz", "set": {"numeP": "C1-001 · Apartament 3 camere în bloc, încălzire și apă caldă pe gaz", "tipL": "ap23", "scol": "0", "var": "1", "col": 12, "ddr": "2grupe", "spd": false, "oCamera": false}, "cams": [{"t": "living", "A": 18.0, "dist": 7.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "bucatarie", "A": 9.4, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900}}, {"t": "baie", "A": 5.0, "dist": 12.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "intrare", "A": 4.2, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 6.4, "dist": 8.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "SC", "ded": {}}, {"t": "debara", "A": 2.0, "dist": 8.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 14.4, "dist": 10.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "dormitor", "A": 11.5, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 3, "blat": 0, "sw": "S", "ded": {}}, {"t": "balcon", "A": 6.5, "dist": 13.0, "nivel": 0, "lampi": 0, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C8-023", "nume": "Apartament 2 camere compact · boiler electric", "set": {"numeP": "C8-023 · Apartament 2 camere compact · boiler electric", "tipL": "ap23", "scol": "0", "var": "2", "col": 12, "ddr": "2grupe", "spd": false, "oCamera": false}, "cams": [{"t": "living", "A": 12.9, "dist": 5.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 10.2, "dist": 7.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 3, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 5.3, "dist": 4.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 3, "sw": "S", "ded": {}}, {"t": "intrare", "A": 5.3, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "baie", "A": 4.4, "dist": 5.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {"boiler": 2000, "msr": 2200}}]}, {"cod": "C1-010", "nume": "Garsonieră · plită cu inducție, cuptor electric, mașină de spălat vase", "set": {"numeP": "C1-010 · Garsonieră · plită cu inducție, cuptor electric, mașină de spălat vase", "tipL": "garsoniera", "scol": "0", "var": "3", "col": 12, "ddr": "2grupe", "spd": false, "oCamera": false}, "cams": [{"t": "camera", "A": 14.8, "dist": 7.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 5, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 9.5, "dist": 10.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900, "plita": 7200}}, {"t": "intrare", "A": 5.4, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "baie", "A": 3.7, "dist": 6.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "balcon", "A": 1.7, "dist": 7.0, "nivel": 0, "lampi": 0, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C8-026", "nume": "Apartament 2 camere decomandat · cuptor electric, boiler electric, mașină de spălat vase", "set": {"numeP": "C8-026 · Apartament 2 camere decomandat · cuptor electric, boiler electric, mașină de spălat vase", "tipL": "ap23", "scol": "0", "var": "2", "col": 12, "ddr": "2grupe", "spd": false, "oCamera": false}, "cams": [{"t": "living", "A": 16.3, "dist": 8.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 5, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 13.3, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "intrare", "A": 4.1, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 6.2, "dist": 7.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "debara", "A": 1.7, "dist": 8.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 7.2, "dist": 6.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 3, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900}}, {"t": "baie", "A": 5.8, "dist": 8.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {"boiler": 2000, "msr": 2200}}, {"t": "balcon", "A": 6.2, "dist": 11.0, "nivel": 0, "lampi": 0, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C1-007", "nume": "Apartament 4 camere · 1 aparat AC", "set": {"numeP": "C1-007 · Apartament 4 camere · 1 aparat AC", "tipL": "ap45", "scol": "0", "var": "1", "col": 12, "ddr": "3grupe", "spd": true, "oCamera": false}, "cams": [{"t": "living", "A": 19.8, "dist": 8.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "bucatarie", "A": 11.4, "dist": 11.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 4, "sw": "S", "ded": {}}, {"t": "baie", "A": 8.4, "dist": 13.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "intrare", "A": 4.2, "dist": 4.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 8.4, "dist": 9.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "SC", "ded": {}}, {"t": "debara", "A": 2.0, "dist": 10.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 12.1, "dist": 7.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 10.2, "dist": 10.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 3, "blat": 0, "sw": "S", "ded": {}}, {"t": "copii", "A": 9.6, "dist": 13.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 3, "blat": 0, "sw": "S", "ded": {}}, {"t": "wc", "A": 4.5, "dist": 12.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C6-015", "nume": "Casă parter medie, 3 dormitoare · cuptor electric, boiler electric, mașină de spălat vase", "set": {"numeP": "C6-015 · Casă parter medie, 3 dormitoare · cuptor electric, boiler electric, mașină de spălat vase", "tipL": "vila5", "scol": "0", "var": "2", "col": 18, "ddr": "2grupe", "spd": false, "oCamera": false}, "cams": [{"t": "dormitor", "A": 13.7, "dist": 7.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 12.2, "dist": 10.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "copii", "A": 12.2, "dist": 13.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 10.6, "dist": 15.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 4.2, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "living", "A": 24.6, "dist": 10.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 7, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 14.1, "dist": 13.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900}}, {"t": "spalatorie", "A": 7.9, "dist": 15.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {"boiler": 2000, "msr": 2200}}, {"t": "terasa", "A": 23.3, "dist": 17.5, "nivel": 0, "lampi": 0, "aplice": 2, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C6-030", "nume": "Casă parter mare, 4 dormitoare · plită cu inducție, cuptor electric, boiler electric, mașină de spălat vase, 2 aparate AC", "set": {"numeP": "C6-030 · Casă parter mare, 4 dormitoare · plită cu inducție, cuptor electric, boiler electric, mașină de spălat vase, 2 aparate AC", "tipL": "vila6", "scol": "0", "var": "3", "col": 18, "ddr": "2grupe", "spd": false, "oCamera": false}, "cams": [{"t": "dormitor", "A": 15.2, "dist": 7.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "dormitor", "A": 12.9, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "copii", "A": 11.4, "dist": 13.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "baie", "A": 9.9, "dist": 14.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 19.5, "dist": 15.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "SC", "ded": {}}, {"t": "living", "A": 27.6, "dist": 11.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 8, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 16.6, "dist": 14.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900, "plita": 7200}}, {"t": "birou", "A": 15.6, "dist": 17.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 5, "blat": 0, "sw": "S", "ded": {}}, {"t": "baie", "A": 6.2, "dist": 10.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "spalatorie", "A": 5.3, "dist": 12.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {"boiler": 2400, "msr": 2200}}, {"t": "centrala", "A": 4.8, "dist": 14.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "terasa", "A": 14.9, "dist": 20.5, "nivel": 0, "lampi": 0, "aplice": 2, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C7-001", "nume": "Casă P+1, 3 dormitoare · boiler electric", "set": {"numeP": "C7-001 · Casă P+1, 3 dormitoare · boiler electric", "tipL": "vila5", "scol": "0", "var": "2", "col": 20, "ddr": "2grupe", "spd": false, "oCamera": false}, "cams": [{"t": "living", "A": 21.0, "dist": 14.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {}}, {"t": "bucatarie", "A": 15.1, "dist": 12.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 4, "sw": "S", "ded": {}}, {"t": "hol", "A": 7.8, "dist": 6.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.7, "dist": 5.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "wc", "A": 4.2, "dist": 7.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "S", "ded": {}}, {"t": "spalatorie", "A": 4.7, "dist": 10.5, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {"boiler": 2000, "msr": 2200}}, {"t": "dormitor", "A": 16.7, "dist": 16.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 16.0, "dist": 17.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "copii", "A": 9.0, "dist": 12.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 3, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 6.6, "dist": 13.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 10.2, "dist": 13.5, "nivel": 1, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C7-019", "nume": "Casă P+M (mansardă) · cuptor electric, mașină de spălat vase, 3 aparate AC", "set": {"numeP": "C7-019 · Casă P+M (mansardă) · cuptor electric, mașină de spălat vase, 3 aparate AC", "tipL": "vila5", "scol": "0", "var": "1", "col": 20, "ddr": "2grupe", "spd": false, "oCamera": false}, "cams": [{"t": "living", "A": 21.6, "dist": 11.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "bucatarie", "A": 14.4, "dist": 16.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 4, "sw": "S", "ded": {"msv": 2100, "cuptor": 2900}}, {"t": "hol", "A": 9.4, "dist": 11.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.7, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 8.3, "dist": 14.5, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "dormitor", "A": 16.6, "dist": 22.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "dormitor", "A": 15.8, "dist": 21.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "hol", "A": 9.4, "dist": 16.5, "nivel": 1, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.7, "dist": 17.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 8.3, "dist": 18.0, "nivel": 1, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}]}, {"cod": "C1-043", "nume": "Casă P+1 cu garaj la parter · plită cu inducție, 1 aparat AC", "set": {"numeP": "C1-043 · Casă P+1 cu garaj la parter · plită cu inducție, 1 aparat AC", "tipL": "vila6", "scol": "0", "var": "3", "col": 20, "ddr": "3grupe", "spd": false, "oCamera": false}, "cams": [{"t": "living", "A": 22.0, "dist": 15.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 6, "blat": 0, "sw": "S", "ded": {"ac": 1200}}, {"t": "bucatarie", "A": 12.3, "dist": 11.0, "nivel": 0, "lampi": 1, "aplice": 1, "prize": 1, "blat": 4, "sw": "S", "ded": {"plita": 7200}}, {"t": "garaj", "A": 14.1, "dist": 14.5, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 2, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 9.6, "dist": 12.0, "nivel": 0, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.3, "dist": 12.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "wc", "A": 3.8, "dist": 12.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "S", "ded": {}}, {"t": "spalatorie", "A": 7.7, "dist": 17.0, "nivel": 0, "lampi": 1, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {"msr": 2200}}, {"t": "dormitor", "A": 17.6, "dist": 22.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "dormitor", "A": 15.1, "dist": 20.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "copii", "A": 13.4, "dist": 23.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 4, "blat": 0, "sw": "S", "ded": {}}, {"t": "hol", "A": 9.6, "dist": 17.5, "nivel": 1, "lampi": 2, "aplice": 0, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "scara", "A": 5.3, "dist": 17.5, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 0, "blat": 0, "sw": "SC", "ded": {}}, {"t": "baie", "A": 6.7, "dist": 18.0, "nivel": 1, "lampi": 1, "aplice": 1, "prize": 1, "blat": 0, "sw": "S", "ded": {}}, {"t": "birou", "A": 4.8, "dist": 20.0, "nivel": 1, "lampi": 1, "aplice": 0, "prize": 5, "blat": 0, "sw": "S", "ded": {}}]}];
+
+</script>
+<script>
+(function(){
+'use strict';
+var M = window.MotorI7;
+var $ = function(id){ return document.getElementById(id); };
+var f = function(x, d){ return Number(x).toFixed(d === undefined ? 1 : d).replace('.', ','); };
+var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+// Tipuri de încăperi, zona și dotarea sugerată (aceleași sugestii ca în manual, vol. 0 cap. 6)
+var TIP = {
+  living:['Living','zi'], dormitor:['Dormitor','noapte'], copii:['Cameră copii','noapte'], birou:['Birou','noapte'],
+  camera:['Cameră','zi'], openspace:['Living + bucătărie','zi'], bucatarie:['Bucătărie','zi'], baie:['Baie','umed'],
+  wc:['Grup sanitar','umed'], hol:['Hol','zi'], intrare:['Hol intrare','zi'], spalatorie:['Spălătorie','umed'],
+  debara:['Debara','zi'], camara:['Cămară','zi'], dressing:['Dressing','noapte'], balcon:['Balcon','ext'],
+  terasa:['Terasă','ext'], garaj:['Garaj','ext'], scara:['Casa scării','zi'], centrala:['Cameră tehnică','zi']
+};
+function sugestie(t, A){
+  var d = {lampi:1, aplice:0, prize:0, blat:0, sw:'S'};
+  if (t==='living'){ d.lampi = A<16?1:2; d.prize = Math.min(8, Math.max(4, Math.round(A/3.5))); }
+  else if (t==='dormitor'||t==='copii') d.prize = A<11?3:4;
+  else if (t==='birou') d.prize = 5;
+  else if (t==='camera'){ d.lampi = A<16?1:2; d.prize = 5; }
+  else if (t==='openspace'){ d.lampi = A<26?2:3; d.prize = Math.min(8, Math.max(5, Math.round(A/4))); d.blat = 4; d.aplice = 1; }
+  else if (t==='bucatarie'){ d.aplice = 1; d.prize = 1; d.blat = A<8?3:4; }
+  else if (t==='baie'){ d.aplice = 1; d.prize = 1; }
+  else if (t==='hol'){ d.lampi = A<5?1:2; d.prize = A>=3.5?1:0; }
+  else if (t==='intrare') d.prize = A>=3.5?1:0;
+  else if (t==='spalatorie'||t==='centrala') d.prize = 1;
+  else if (t==='balcon'||t==='terasa'){ d.lampi = 0; d.aplice = A<8?1:2; d.prize = 1; }
+  else if (t==='garaj'){ d.lampi = 2; d.prize = 2; }
+  else if (t==='scara') d.sw = 'SC';
+  return d;
+}
+// Aparate pe circuit separat (puteri de calcul ale manualului; pune valoarea de pe etichetă)
+var APARATE = [
+  ['boiler','Boiler electric',2000,1.0],['msr','Mașină de spălat rufe',2200,0.95],['msv','Mașină de spălat vase',2100,1.0],
+  ['cuptor','Cuptor electric încorporabil',2900,1.0],['plita','Plită cu inducție',7200,1.0],['plita2','Plită electrică cu 2 zone',3500,1.0],
+  ['ac','Aer condiționat',1200,0.9],['usc','Uscător de rufe',2500,0.95],['rad','Radiator electric de baie',1000,1.0],
+  ['ipard','Încălzire în pardoseală',1200,1.0],['pompa','Pompă de apă (hidrofor)',1100,0.85]
+];
+
+var stare = { camere: [] }, ultim = null, uid = 0;
+function camNoua(t){ var A = t==='baie'?4:(t==='bucatarie'?8:12); var s = sugestie(t, A);
+  return { id:'c'+(++uid), t:t, A:A, dist:8, nivel:0, lampi:s.lampi, aplice:s.aplice, prize:s.prize, blat:s.blat, sw:s.sw, ded:{} }; }
+
+function opt(sel, pairs){ return pairs.map(function(p){ return '<option value="'+p[0]+'"'+(p[0]==sel?' selected':'')+'>'+esc(p[1])+'</option>'; }).join(''); }
+function num(id, v, lab, step){ return '<div><label>'+lab+'</label><input type="number" data-k="'+id+'" value="'+v+'" min="0" step="'+(step||1)+'" inputmode="decimal"></div>'; }
+function randCamere(){
+  $('camere').innerHTML = stare.camere.map(function(c, i){
+    var ded = APARATE.map(function(a){ var on = c.ded[a[0]]; return '<label class="chk"><input type="checkbox" data-ded="'+a[0]+'"'+(on?' checked':'')+'> '+esc(a[1])+'</label>'+
+      '<input type="number" data-dedw="'+a[0]+'" value="'+(on?on:a[2])+'" step="100" inputmode="decimal" aria-label="Putere W">'; }).join('');
+    return '<div class="card cam" data-i="'+i+'"><div class="cam-h"><h3>'+(i+1)+'. '+esc(TIP[c.t][0])+'</h3><button class="x" data-del="'+i+'">Șterge</button></div>'+
+      '<div class="row s"><div><label>Tipul</label><select data-k="t">'+opt(c.t, Object.keys(TIP).map(function(k){ return [k, TIP[k][0]]; }))+'</select></div>'+
+      num('A', c.A, 'Suprafața (m²)', 0.5)+'</div>'+
+      '<div class="row">'+num('dist', c.dist, 'Distanța de la tablou (m)', 0.5)+
+      '<div><label>Nivel</label><select data-k="nivel">'+opt(c.nivel, [[0,'Parter / apartament'],[1,'Etaj']])+'</select></div></div>'+
+      '<div class="row">'+num('lampi', c.lampi, 'Lămpi de tavan')+num('aplice', c.aplice, 'Aplice')+'</div>'+
+      '<div class="row">'+num('prize', c.prize, 'Prize')+num('blat', c.blat, 'Prize la blat')+'</div>'+
+      '<div><label>Comanda iluminatului</label><select data-k="sw">'+opt(c.sw, [['S','Întrerupător simplu'],['SC','Cap scară (din două locuri)']])+'</select></div>'+
+      '<details><summary class="hint" style="margin-top:10px;cursor:pointer">Aparate pe circuit separat (W)</summary><div class="ded">'+ded+'</div></details></div>';
+  }).join('');
+}
+$('camere').addEventListener('change', function(e){
+  var card = e.target.closest('.cam'); if (!card) return; var c = stare.camere[+card.dataset.i];
+  var k = e.target.dataset.k;
+  if (k === 't' || k === 'A'){ c[k] = k==='t' ? e.target.value : +e.target.value; var s = sugestie(c.t, c.A);
+    c.lampi = s.lampi; c.aplice = s.aplice; c.prize = s.prize; c.blat = s.blat; c.sw = s.sw; randCamere(); return; }
+  if (k) { c[k] = (k==='sw') ? e.target.value : +e.target.value; return; }
+  var d = e.target.dataset.ded, dw = e.target.dataset.dedw;
+  if (d) { if (e.target.checked) c.ded[d] = +card.querySelector('[data-dedw="'+d+'"]').value; else delete c.ded[d]; }
+  if (dw && c.ded[dw] !== undefined) c.ded[dw] = +e.target.value;
+});
+$('camere').addEventListener('click', function(e){ var d = e.target.dataset.del; if (d !== undefined){ stare.camere.splice(+d, 1); randCamere(); } });
+$('addCam').onclick = function(){ stare.camere.push(camNoua('dormitor')); randCamere(); };
+$('exemplu').onclick = function(){
+  stare.camere = [];
+  [['intrare',3,2],['hol',4,4],['living',17,6],['dormitor',12,9],['bucatarie',7.5,5],['baie',4,4],['balcon',3,8]].forEach(function(x){
+    var c = camNoua(x[0]); c.A = x[1]; c.dist = x[2]; var s = sugestie(c.t, c.A); Object.assign(c, {lampi:s.lampi, aplice:s.aplice, prize:s.prize, blat:s.blat, sw:s.sw}); stare.camere.push(c); });
+  stare.camere[5].ded = { boiler: 2000, msr: 2200 };
+  $('numeP').value = 'Exemplu · apartament 2 camere'; $('tipL').value = 'ap23'; $('col').value = 12; randCamere();
+};
+
+function intrare(){
+  var cams = stare.camere; if (!cams.length) throw new Error('Adaugă cel puțin o încăpere.');
+  var pts = [], are = {}, arie = 0, nume = {};
+  cams.forEach(function(c){
+    var n = TIP[c.t][0]; nume[n] = (nume[n]||0) + 1;
+  });
+  var cnt = {};
+  cams.forEach(function(c, i){
+    var n = TIP[c.t][0]; if (nume[n] > 1){ cnt[n] = (cnt[n]||0) + 1; n = n + ' ' + cnt[n]; }
+    arie += c.A || 0;
+    var base = { inc:c.id, zona:TIP[c.t][1], nivel:+c.nivel, numeInc:n, nume:'', p:0, cosfi:1 };
+    function add(tip, extra){ pts.push(Object.assign({}, base, {tip:tip, lung:M.traseu(+c.dist||0, tip)}, extra||{})); }
+    for (var k=0;k<c.lampi;k++) add('L'); for (k=0;k<c.aplice;k++) add('A');
+    for (k=0;k<c.prize;k++) add('P'); for (k=0;k<c.blat;k++) add('PB');
+    APARATE.forEach(function(a){ if (c.ded[a[0]] !== undefined){ are[a[0]] = 1; add('D', {nume: a[1] + (a[0]==='ac' ? ' ' + n.toLowerCase() : ''), p: +c.ded[a[0]] || a[2], cosfi: a[3]}); } });
+    if (c.lampi + c.aplice > 0){ add(c.sw); if (c.sw === 'SC') add('SC'); }
+  });
+  var v = $('var').value;
+  var varianta = v === 'auto' ? ((are.plita || are.plita2) ? 3 : (are.boiler ? 2 : 1)) : +v;
+  var tip = $('tipL').value;
+  if (tip === 'ap45' && varianta === 1) tip = arie < 100 ? 'ap45_mic' : 'ap45_mare';
+  var camera = $('oCamera').checked;
+  return { cod: $('numeP').value || 'Proiect', tip: tip, varianta: varianta, coloana_m: camera ? 0 : (+$('col').value || 0),
+           ddr_mod: $('ddr').value, spd: $('spd').checked, s_col_min: +$('scol').value || 0, n_incaperi: cams.length, puncte: pts };
+}
+
+var TIPC = { iluminat:'iluminat', prize:'prize', dedicat:'circuit dedicat' };
+function randRezultat(L){
+  var r = M.proiect(L), m = M.materiale(r), camera = L.coloana_m === 0;
+  ultim = { L: L, cams: JSON.parse(JSON.stringify(stare.camere)), set: setari() };
+  var h = '<h2>'+esc(L.cod)+'</h2>';
+  h += '<div class="kpi">'+
+    '<div><b>'+f(r.pi/1000,1)+' kW</b><span>Putere instalată P<sub>i</sub></span></div>'+
+    '<div><b>'+f(r.pa/1000,2)+' kW</b><span>Putere absorbită P<sub>a</sub> = P<sub>i</sub> · '+f(r.ku,2)+' <span class="art">tab. 3.3</span></span></div>'+
+    (camera ? '' : '<div><b>'+(r.trifazat?'Trifazat':'Monofazat')+'</b><span>I<sub>c</sub> = '+f(r.ic,1)+' A</span></div>'+
+    '<div><b>'+r.In_g+' A · '+f(r.s_col,1).replace(',0','')+' mm²</b><span>Întrerupător general · coloană (ΔU '+f(r.du_col,2)+' %)</span></div>'+
+    '<div><b>'+m.tablou+' module</b><span>Tablou ('+m.module+' ocupate + 2 de rezervă)</span></div>')+
+    '<div><b>'+r.circuite.length+' circuite</b><span>'+(r.mod_ddr==='rcbo'?'RCBO pe fiecare':(r.n_ddr+' grup'+(r.n_ddr>1?'e':'')+' DDR 30 mA'))+'</span></div></div>';
+  if (r.trifazat) h += '<p class="hint">Repartizare pe faze <span class="art">3.1.5.8</span>: '+Object.keys(r.faze).map(function(k){ return k+' '+f(r.faze[k]/1000,1)+' kW'; }).join(' · ')+'</p>';
+  var mariti = r.circuite.filter(function(c){ return (c.tip === 'iluminat' && c.s >= 4) || (c.tip === 'prize' && c.s >= 6); });
+  if (mariti.length && !camera) h += '<div class="warn"><b>Atenție:</b> coloana ia '+f(r.du_col,2)+' % din căderea de tensiune și circuitele '+mariti.map(function(c){ return c.nr; }).join(', ')+
+    ' ies cu cablu gros ('+mariti.map(function(c){ return f(c.s,1).replace(',0',''); }).join(', ')+' mm²), greu de legat la aparataj. De obicei e mai bine să mărești coloana: alege mai sus «Secțiunea coloanei» la treapta următoare și recalculează.</div>';
+  h += '<h2>Circuitele</h2>';
+  r.circuite.forEach(function(c){
+    var mare = c.s > (c.tip==='iluminat'?1.5:(c.tip==='prize'?2.5:0)) && c.tip!=='dedicat';
+    h += '<div class="circ"><div class="t"><span><span class="nr">'+c.nr+'</span>'+esc(c.descriere)+'</span><span>'+f(c.p_inst/1000,1)+' kW</span></div>'+
+      '<div class="tags"><span>'+TIPC[c.tip]+' · '+c.puncte.length+' '+(c.puncte.length===1?'punct':'puncte')+'</span><span>I<sub>c</sub> '+f(c.ic,1)+' A</span>'+
+      '<span><b>Siguranță '+c.In+' A</b></span><span class="'+(mare?'up':'')+'"><b>Cablu '+f(c.s,1).replace(',0','')+' mm²</b>'+(mare?' (mărit pentru ΔU)':'')+'</span>'+
+      '<span>'+c.ddr+'</span>'+(r.trifazat?'<span>'+c.faza+'</span>':'')+
+      '<span class="'+(c.du_tot<=c.limita?'ok':'up')+'">ΔU '+f(c.du_tot,2)+' % (max '+f(c.limita,0)+' %)</span><span>≈ '+f(c.cablu_m,0)+' m cablu</span></div></div>';
+  });
+  h += '<h2>Lista de materiale</h2><table><tr><th>Material</th><th class="r">Cantitate</th></tr>'+
+    m.materiale.map(function(x){ return '<tr><td>'+esc(x[0])+'</td><td class="r">'+x[2]+' '+x[1]+'</td></tr>'; }).join('')+'</table>';
+  h += '<h2>Regulile folosite</h2><table>'+[
+    ['Ic ≤ In ≤ Iz: siguranța între curentul de calcul și curentul admisibil al cablului','5.2.4.1.2'],
+    ['Iluminat 1,5 mm² · prize 2,5 mm² · coloană monofazată minim 4 mm²','anexa 5.32'],
+    ['Cădere de tensiune: max 3 % la iluminat, 5 % la restul (cu coloana)','5.2.5.1'],
+    ['Pa = Pi · ku · ks; ku din tabelul 3.3, ks = 1 pentru o locuință','3.2.2.1'],
+    ['Iluminatul separat de prize','5.4.1'],['Fiecare receptor de putere pe circuitul lui','5.3.1.1'],
+    ['DDR ≤ 30 mA pe prize; în locuințe DDR este măsura principală','4.1.5.2.1, 5.3.4.1.2.3'],
+    ['Aparate 1P+N în circuitele monofazate','5.3.4.0.3']
+  ].map(function(x){ return '<tr><td>'+x[0]+'</td><td class="r"><span class="art">I7 '+x[1]+'</span></td></tr>'; }).join('')+'</table>';
+  h += '<div class="warn"><b>Ipoteze:</b> 100 W pe punct de iluminat, 200 W pe priză, cos φ 0,92, cablu Cu pozat în tub în perete. Lungimile sunt estimate din distanțele introduse. '+
+    'Proiectul este un model orientativ: proiectul de execuție, verificările și recepția le face și le semnează un electrician autorizat ANRE.</div>';
+  h += '<div class="noprint"><button class="btn p" id="salv">Salvează pe telefon</button><button class="btn s" onclick="window.print()">Exportă PDF / tipărește</button></div>';
+  $('tab-rezultat').innerHTML = h;
+  $('salv').onclick = salveaza;
+}
+function setari(){ return { numeP:$('numeP').value, scol:$('scol').value, tipL:$('tipL').value, var:$('var').value, col:$('col').value, ddr:$('ddr').value, spd:$('spd').checked, oCamera:$('oCamera').checked }; }
+$('calc').onclick = function(){
+  $('eroare').classList.add('hide');
+  try { randRezultat(intrare()); arata('rezultat'); }
+  catch (x) { $('eroare').textContent = x.message; $('eroare').classList.remove('hide'); }
+};
+
+// ---- salvate (localStorage) ----
+var KEY = 'calculator-i7-proiecte';
+function citeste(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+function salveaza(){ var l = citeste(); l.unshift({ nume: ultim.L.cod, data: new Date().toISOString().slice(0,10), cams: ultim.cams, set: ultim.set });
+  localStorage.setItem(KEY, JSON.stringify(l.slice(0, 50))); this.textContent = 'Salvat ✓'; }
+function randSalvate(){ var l = citeste();
+  $('lista').innerHTML = l.length ? l.map(function(p, i){ return '<div class="card saved"><div><b>'+esc(p.nume)+'</b><br><span class="hint">'+p.data+' · '+p.cams.length+' încăperi</span></div>'+
+    '<div><button class="x" style="color:var(--blue)" data-load="'+i+'">Deschide</button> <button class="x" data-rm="'+i+'">Șterge</button></div></div>'; }).join('') : '<p class="hint">Încă nu ai proiecte salvate.</p>'; }
+$('lista').addEventListener('click', function(e){ var l = citeste();
+  if (e.target.dataset.rm !== undefined){ l.splice(+e.target.dataset.rm, 1); localStorage.setItem(KEY, JSON.stringify(l)); randSalvate(); }
+  if (e.target.dataset.load !== undefined) incarca(l[+e.target.dataset.load]); });
+function incarca(p){ uid = 1000; stare.camere = JSON.parse(JSON.stringify(p.cams)).map(function(c){ c.id = 'c' + (++uid); return c; });
+  Object.keys(p.set).forEach(function(k){ var el = $(k); if (el.type === 'checkbox') el.checked = p.set[k]; else el.value = p.set[k]; });
+  randCamere(); arata('intrare'); }
+function randCase(){ var C = window.CASE_MANUAL || [];
+  $('caseLista').innerHTML = C.map(function(p, i){ return '<div class="card saved"><div><b>'+esc(p.cod)+'</b> · '+esc(p.nume)+'<br><span class="hint">'+p.cams.length+' încăperi</span></div>'+
+    '<div><button class="x" style="color:var(--blue)" data-caz="'+i+'">Deschide</button></div></div>'; }).join(''); }
+$('caseLista').addEventListener('click', function(e){ var i = e.target.dataset.caz; if (i !== undefined) incarca(window.CASE_MANUAL[+i]); });
+window.CalculatorI7 = { incarca: incarca, intrare: function(){ return intrare(); } };
+
+// ---- circuit rapid ----
+$('rCalc').onclick = function(){
+  var P = +$('rP').value, cf = +$('rCos').value || 1, L = +$('rL').value, dc = +String($('rCol').value).replace(',', '.');
+  try { var r = M.circuit(P, cf, L, dc);
+    $('rOut').innerHTML = '<div class="card"><h3>'+esc($('rNume').value)+'</h3>'+
+      '<div class="formula">I<sub>c</sub> = P / (U · cos φ) = '+P+' / (230 · '+f(cf,2)+') = <b>'+f(r.ic,1)+' A</b></div>'+
+      '<p>I<sub>c</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub> <span class="art">5.2.4.1.2</span>: siguranță <b>'+r.In+' A</b>, cablu <b>'+f(r.s0,1).replace(',0','')+' mm²</b> (minim 2,5 mm² pentru o priză de 16 A).</p>'+
+      '<div class="formula">ΔU = 2 · L · I<sub>c</sub> · ρ / (S · 230) · 100 = <b>'+f(r.du0,2)+' %</b></div>'+
+      '<p>Cu '+f(dc,1)+' % pe coloană: <b>'+f(r.du0+dc,2)+' %</b>'+(r.s!==r.s0?', peste 5 %: secțiunea se mărește la <b>'+f(r.s,1).replace(',0','')+' mm²</b> → '+f(r.du_tot,2)+' %':' (sub 5 % <span class="art">5.2.5.1</span>)')+'.</p>'+
+      '<div class="tags"><span class="ok"><b>Siguranță 1P+N '+r.In+' A</b></span><span class="ok"><b>CYY-F 3×'+f(r.s,1).replace(',0','')+' mm²</b></span><span>DDR 30 mA</span><span>≈ '+r.cablu+' m cablu</span></div></div>';
+  } catch (x) { $('rOut').innerHTML = '<p class="warn">'+esc(x.message)+'</p>'; }
+};
+
+function arata(t){ ['intrare','rezultat','rapid','salvate','case'].forEach(function(k){ $('tab-'+k).classList.toggle('hide', k !== t); });
+  document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === t); });
+  if (t === 'salvate') randSalvate(); if (t === 'case') randCase(); window.scrollTo(0, 0); }
+document.querySelectorAll('nav button').forEach(function(b){ b.onclick = function(){ arata(b.dataset.tab); }; });
+stare.camere = [camNoua('living'), camNoua('dormitor'), camNoua('bucatarie'), camNoua('baie')]; randCamere();
+// regalo secreto: el link de la guía termina en #casele-din-manual; desde ahí queda el botón en el menú
+function deblocheaza(){ if (location.hash === '#casele-din-manual'){ try { localStorage.setItem('calculator-i7-case', '1'); } catch(e){} }
+  var on = false; try { on = localStorage.getItem('calculator-i7-case') === '1'; } catch(e){}
+  if (on && !document.querySelector('nav button[data-tab=case]')){ var b = document.createElement('button'); b.dataset.tab = 'case'; b.textContent = 'Case';
+    b.onclick = function(){ arata('case'); }; document.querySelector('nav').appendChild(b); }
+  if (location.hash === '#casele-din-manual') arata('case'); }
+deblocheaza(); window.addEventListener('hashchange', deblocheaza);
+// capturas de la guía: ?demo=exemplu abre el ejemplo calculado, ?demo=rapid el circuito rápido
+var demo = (location.search.match(/demo=(\w+)/) || [])[1];
+if (demo === 'exemplu'){ $('exemplu').click(); $('calc').click(); }
+if (demo === 'rapid'){ arata('rapid'); $('rCalc').click(); }
+if (demo === 'case'){ arata('case'); }
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js');
+})();
+</script>
+</body>
+</html>

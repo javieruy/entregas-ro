@@ -4,35 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Maestrul Cheilor · De la Zero la Expert în Chei Auto · 120 de Fișe Ilustrate + 4 Bonusuri</title>
+<title>Maestrul Cheilor</title>
+
 <style>
-:root{--bg:#0a0515;--paper:#150a28;--ink:#fff;--ink-soft:#c9c3d9;--accent:#00faff;--line:#2c1d4a}
+/* HUB DE ENTREGA: la única URL que recibe el comprador. Sin OTOs, sin contactos, noindex. */
+:root{--bg:#0a0515;--paper:#150a28;--ink:#ffffff;--ink-soft:#c9c3d9;--accent:#00faff;--accent-dark:#00843f;--line:#2c1d4a}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--ink)}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-.top{background:#00843f;color:#fff;text-align:center;padding:11px 16px;font-weight:700;font-size:15px}
-.wrap{max-width:600px;margin:0 auto;padding:48px 20px;text-align:center}
-.kicker{display:inline-block;background:var(--accent);color:var(--paper);padding:6px 14px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:18px 0 12px}
-p{font-size:17px;color:var(--ink-soft)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-top:28px}
-.card strong{color:var(--ink)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#00d26a;margin-right:8px;animation:p 1.6s infinite}
-@keyframes p{50%{opacity:.3}}
-@media (prefers-reduced-motion:reduce){.dot{animation:none}}
-</style>
+body{font-family:'system-ui',-apple-system,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Georgia',Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,var(--accent-dark),var(--accent));color:var(--paper);padding:48px 0 64px;text-align:center}
+.hero .kicker{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,6vw,48px);margin-bottom:10px}
+.hero p{font-size:18px;opacity:.93;max-width:640px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+.core{position:relative;margin:-36px auto 36px;background:var(--paper);border:2px solid var(--accent);border-radius:20px;padding:26px;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.core img{width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.18);display:block}
+.core .ph{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,var(--accent),var(--accent-dark))}
+.tag{display:inline-block;background:var(--accent);color:var(--paper);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.core h2{font-size:clamp(22px,4vw,32px);margin-bottom:8px}
+.core p{color:var(--ink-soft);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:12px;background:var(--accent);color:var(--paper);font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 4px 0 var(--accent-dark)}
+.btn:hover{filter:brightness(1.05)}
+.sec{margin:0 0 40px}
+.sec h2{font-size:clamp(22px,4vw,30px);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .n{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:19px}
+.card p{color:var(--ink-soft);font-size:15px;flex:1}
+.card .go{font-weight:800;color:var(--accent-dark)}
+.card .btn{width:100%;min-height:46px;padding:10px 16px;font-size:16px}
+.acciones{display:inline-flex;flex-direction:column;align-items:stretch}
+.card .acciones{display:flex}
+.ver{display:block;margin-top:10px;font-weight:800;color:var(--accent-dark);text-decoration:none;text-align:center}
+.card .ver{margin-top:8px}
+.pasos{counter-reset:p;list-style:none;display:grid;gap:10px}
+.pasos li{counter-increment:p;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;position:relative}
+.pasos li::before{content:counter(p);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--paper);font-weight:800;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;color:var(--ink-soft);font-size:13px;padding:10px 0 40px}
+@media (max-width:640px){.core{grid-template-columns:1fr;text-align:center;padding:20px}.core img,.core .ph{max-width:170px;margin:0 auto}.btn{width:100%}.acciones{display:flex}}
+body,h1,h2,h3,.btn{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.btn{background:#00d26a;color:#000;box-shadow:0 4px 0 #00843f}.card .btn{color:#000}.ver,.acciones .ver{color:#00faff}.top{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}</style>
 </head>
 <body>
-<div class="top">Maestrul Cheilor</div>
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Bun venit la Maestrul Cheilor</span>
+    <h1>Maestrul Cheilor</h1>
+    <p>Meseria profitabilă a momentului: devino expert în chei auto, chiar dacă nu știi nimic despre mașini. Cele 120 de fișe ilustrate și cele 4 bonusuri te așteaptă în PDF: descarcă-le, printează ce ai nevoie și păstrează-le în trusă.</p>
+    <div class="stats"><span>120 de fișe ilustrate</span><span>8 module</span><span>4 bonusuri oferite</span><span>Acces pe viață</span></div>
+  </div>
+</header>
 <main class="wrap">
-<span class="kicker">Acces confirmat</span>
-<h1>Maestrul Cheilor · De la Zero la Expert în Chei Auto · 120 de Fișe Ilustrate + 4 Bonusuri</h1>
-<p>Mulțumim! Încă finalizăm materialele tale. Această pagină se va actualiza cu toate fișierele: Maestrul Cheilor și cele 4 bonusuri.</p>
-<div class="card">
-<p><span class="dot"></span><strong>Salvează acest link</strong></p>
-<p>Este accesul tău pe viață. Revino peste câteva ore și vei găsi aici materialul complet.</p>
-</div>
-<p style="font-size:13px;margin-top:28px">Pentru uz personal. Revânzarea și redistribuirea sunt interzise.</p>
+  <section class="core"><img src="../../chei-auto-ro/n6t38q4177/portada.jpg" alt="Maestrul Cheilor"><div><span class="tag">Produs principal</span><h2>Maestrul Cheilor</h2><p>120 de fișe tehnice ilustrate în 8 module, de la cheia modernă la programare, clonare, diagnostic, reparație și lucrul legal și etic. De printat sau de consultat pe telefon.</p><div class="acciones"><a class="btn" href="../../chei-auto-ro/n6t38q4177/maestrul-cheilor.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../chei-auto-ro/n6t38q4177/">Deschide →</a></div></div></section>
+  <section class="sec"><h2>Bonusurile tale</h2><div class="grid"><div class="card"><img class="mini" src="tapa-bonus1-480.webp" alt="Cele 50 de Greșeli ale Începătorului în Chei Auto" loading="lazy"><span class="n">Bonus 1</span><h3>Cele 50 de Greșeli ale Începătorului în Chei Auto</h3><p>50 de greșeli de evitat, grupate în 8 secțiuni, de la verificările dinainte de intervenție până la siguranță și lege.</p><div class="acciones"><a class="btn" href="../../chei-auto-ro/wh85hysfkf/bonus-1-50-de-greseli.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../chei-auto-ro/wh85hysfkf/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="tapa-bonus2-480.webp" alt="Kitul de Liste de Verificare pentru Atelier" loading="lazy"><span class="n">Bonus 2</span><h3>Kitul de Liste de Verificare pentru Atelier</h3><p>15 liste de verificare de printat, de la verificarea proprietarului până la sfârșitul zilei, cu fișa de intervenție și registrul intervențiilor.</p><div class="acciones"><a class="btn" href="../../chei-auto-ro/72xcuxykhh/bonus-2-liste-de-verificare-atelier.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../chei-auto-ro/72xcuxykhh/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="tapa-bonus3-480.webp" alt="Ghidul Tarifelor și al Devizelor" loading="lazy"><span class="n">Bonus 3</span><h3>Ghidul Tarifelor și al Devizelor</h3><p>Cum îți construiești prețul, cum faci devizul și factura, cum ceri avans și cum răspunzi clientului care zice că e scump.</p><div class="acciones"><a class="btn" href="../../chei-auto-ro/nfxzzyfbf3/bonus-3-tarife-si-devize.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../chei-auto-ro/nfxzzyfbf3/" target="_blank" rel="noopener">Deschide →</a></div></div><div class="card"><img class="mini" src="tapa-bonus4-480.webp" alt="Cum Îți Găsești Primii Clienți" loading="lazy"><span class="n">Bonus 4</span><h3>Cum Îți Găsești Primii Clienți</h3><p>Cum devii vizibil în zona ta, cum abordezi service-urile, cum îți faci primele 10 intervenții și un plan pe 30 de zile.</p><div class="acciones"><a class="btn" href="../../chei-auto-ro/5jmxpu3n68/bonus-4-primii-clienti.pdf" download>⬇ Descarcă PDF-ul</a><a class="ver" href="../../chei-auto-ro/5jmxpu3n68/" target="_blank" rel="noopener">Deschide →</a></div></div></div></section>
+  <section class="sec"><h2>Următorul pas: de unde începi</h2><ol class="pasos"><li>Descarcă Maestrul Cheilor și cele 4 bonusuri pe calculator sau pe telefon.</li><li>Începe cu modulul 1, „Să înțelegi cheia modernă”: cele 15 fișe se citesc în câteva minute fiecare.</li><li>Înainte de prima intervenție, citește modulul 8 și bonusul „Kitul de Liste de Verificare pentru Atelier”.</li><li>Printează fișele și listele de verificare de care ai nevoie, ca să le ai în trusă.</li><li>Păstrează acest link: accesul tău este pe viață.</li></ol></section>
+  <p class="foot">Pentru uz personal. Revânzarea și redistribuirea sunt interzise.</p>
 </main>
 </body>
 </html>
